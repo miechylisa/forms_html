@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Forms Assignment</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 24px 40px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+    header p {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #b0bec5;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* ── Definition List Section ── */
+    section.definition-section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 40px;
+    }
+
+    section.definition-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 8px;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    dl .dl-entry {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #ecf0f1;
+    }
+
+    dl .dl-entry:last-child {
+      border-bottom: none;
+    }
+
+    dt {
+      font-weight: 700;
+      color: #2980b9;
+      font-size: 0.95rem;
+    }
+
+    dd {
+      font-size: 0.92rem;
+    }
+
+    dd .purpose {
+      margin-bottom: 4px;
+    }
+
+    dd .attributes {
+      font-size: 0.85rem;
+      color: #666;
+      background: #f7f9fc;
+      border-left: 3px solid #3498db;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    dd .attributes span {
+      font-family: 'Courier New', monospace;
+      color: #c0392b;
+    }
+
+    /* ── Form Section ── */
+    section.form-section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    section.form-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+      color: #2c3e50;
+      border-bottom: 2px solid #27ae60;
+      padding-bottom: 8px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #2c3e50;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select {
+      padding: 10px 14px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      background: #fafafa;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #3498db;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 24px;
+      padding: 10px 0;
+    }
+
+    .radio-group label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      accent-color: #3498db;
+      width: 16px;
+      height: 16px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 11px 28px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button[type="submit"] {
+      background-color: #27ae60;
+      color: #fff;
+    }
+
+    button[type="reset"] {
+      background-color: #e67e22;
+      color: #fff;
+    }
+
+    button[type="button"] {
+      background-color: #95a5a6;
+      color: #fff;
+    }
+
+    button:hover {
+      opacity: 0.88;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      dl .dl-entry {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>HTML Forms</h1>
+  <p>Understanding form components and capturing user data</p>
+</header>
+
+<main>
+
+  <!-- ══════════════════════════════════════════
+       PART 1 — Definition List of Form Components
+       ══════════════════════════════════════════ -->
+  <section class="definition-section">
+    <h2>HTML Form Components</h2>
+    <p style="margin-bottom:20px; font-size:0.93rem; color:#555;">
+      HTML forms are used to get input from the user to the web application.
+      This input is processed by the business logic of the web app and may be stored in a database.
+      Below is a list of all the main components/parts of an HTML form, their purpose, and key attributes.
+    </p>
+
+    <dl>
+
+      <div class="dl-entry">
+        <dt>&lt;form&gt;</dt>
+        <dd>
+          <p class="purpose">The container element that wraps all form controls and defines how data is sent to the server.</p>
+          <p class="attributes">Key attributes: <span>action</span> (URL to send data), <span>method</span> (GET or POST), <span>enctype</span> (encoding type), <span>name</span>, <span>id</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>&lt;input&gt;</dt>
+        <dd>
+          <p class="purpose">The most versatile form control, used to collect a single piece of data. Its behaviour changes with the <code>type</code> attribute.</p>
+          <p class="attributes">Key attributes: <span>type</span> (text, password, email, date, radio, checkbox, submit, reset…), <span>name</span>, <span>id</span>, <span>value</span>, <span>placeholder</span>, <span>required</span>, <span>disabled</span>, <span>readonly</span>, <span>maxlength</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>&lt;label&gt;</dt>
+        <dd>
+          <p class="purpose">Provides a descriptive caption for a form control. Clicking the label focuses its associated input, improving accessibility.</p>
+          <p class="attributes">Key attributes: <span>for</span> (matches the <span>id</span> of the associated control)</p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>&lt;textarea&gt;</dt>
+        <dd>
+          <p class="purpose">A multi-line text input field, suitable for longer free-text responses such as comments or opinions.</p>
+          <p class="attributes">Key attributes: <span>name</span>, <span>id</span>, <span>rows</span>, <span>cols</span>, <span>placeholder</span>, <span>required</span>, <span>maxlength</span>, <span>readonly</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>&lt;select&gt; &amp; &lt;option&gt;</dt>
+        <dd>
+          <p class="purpose"><strong>&lt;select&gt;</strong> creates a drop-down list; <strong>&lt;option&gt;</strong> defines each item in that list. Used when the user must choose from a fixed set of values.</p>
+          <p class="attributes">Key attributes on &lt;select&gt;: <span>name</span>, <span>id</span>, <span>multiple</span>, <span>size</span>. On &lt;option&gt;: <span>value</span>, <span>selected</span>, <span>disabled</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>&lt;button&gt;</dt>
+        <dd>
+          <p class="purpose">A clickable button. Can submit the form, reset all fields, or trigger custom JavaScript actions.</p>
+          <p class="attributes">Key attributes: <span>type</span> (submit, reset, button), <span>name</span>, <span>value</span>, <span>disabled</span>, <span>form</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>&lt;fieldset&gt; &amp; &lt;legend&gt;</dt>
+        <dd>
+          <p class="purpose"><strong>&lt;fieldset&gt;</strong> groups related controls together visually and semantically. <strong>&lt;legend&gt;</strong> provides a caption for the group.</p>
+          <p class="attributes">Key attributes on &lt;fieldset&gt;: <span>name</span>, <span>disabled</span>, <span>form</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>Radio Button<br>(&lt;input type="radio"&gt;)</dt>
+        <dd>
+          <p class="purpose">Allows the user to select exactly one option from a group. All radios in the same group share the same <code>name</code> value.</p>
+          <p class="attributes">Key attributes: <span>name</span> (group identifier), <span>value</span>, <span>checked</span>, <span>required</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>Checkbox<br>(&lt;input type="checkbox"&gt;)</dt>
+        <dd>
+          <p class="purpose">Allows the user to select zero or more options independently. Each checkbox is toggled on or off.</p>
+          <p class="attributes">Key attributes: <span>name</span>, <span>value</span>, <span>checked</span>, <span>required</span></p>
+        </dd>
+      </div>
+
+      <div class="dl-entry">
+        <dt>&lt;datalist&gt;</dt>
+        <dd>
+          <p class="purpose">Provides a list of predefined suggestions for an &lt;input&gt; element, while still allowing free text entry.</p>
+          <p class="attributes">Key attributes: <span>id</span> (linked to input's <span>list</span> attribute). Child elements: <span>&lt;option&gt;</span> with <span>value</span></p>
+        </dd>
+      </div>
+
+    </dl>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PART 2 — The Data-Capture Form
+       ══════════════════════════════════════════ -->
+  <section class="form-section">
+    <h2>User Information Form</h2>
+
+    <form id="userForm" action="#" method="post" novalidate>
+
+      <!-- Name row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name <span style="color:#e74c3c">*</span></label>
+          <input type="text" id="firstName" name="firstName" placeholder="e.g. Thabo" required />
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name <span style="color:#e74c3c">*</span></label>
+          <input type="text" id="lastName" name="lastName" placeholder="e.g. Nkosi" required />
+        </div>
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="form-group">
+        <label for="dob">Date of Birth <span style="color:#e74c3c">*</span></label>
+        <input type="date" id="dob" name="dob" required style="max-width:260px;" />
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label>Gender <span style="color:#e74c3c">*</span></label>
+        <div class="radio-group">
+          <label>
+            <input type="radio" name="gender" value="male" required />
+            Male
+          </label>
+          <label>
+            <input type="radio" name="gender" value="female" />
+            Female
+          </label>
+        </div>
+      </div>
+
+      <!-- Opinion on Ubuntu -->
+      <div class="form-group">
+        <label for="ubuntu">Your opinion on the phrase <em>"Ubuntu"</em> <span style="color:#e74c3c">*</span></label>
+        <textarea id="ubuntu" name="ubuntu" placeholder="Share your thoughts on what Ubuntu means to you…" required></textarea>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-row">
+        <button type="submit">Submit</button>
+        <button type="reset">Clear</button>
+        <button type="button" onclick="document.getElementById('userForm').reset(); history.back();">Cancel</button>
+      </div>
+
+    </form>
+  </section>
+
+</main>
+
+<footer style="text-align:center; padding:24px; font-size:0.85rem; color:#888; margin-top:40px; border-top:1px solid #ddd;">
+  HTML Forms Assignment &mdash; GitHub Pages
+</footer>
+
+</body>
+</html>
